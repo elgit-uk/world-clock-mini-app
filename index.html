@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="src/styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.31.0/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.6.6/moment-timezone-with-data.min.js"></script>
     <title>World Clock</title>
   </head>
   <body>
@@ -14,38 +16,43 @@
       <main>
         <select id="dropdown">
           <option value="">Select City</option>
-          <option value="">Paris</option>
-          <option value="">Moscow</option>
-          <option value="">London</option>
+          <option value="Europe/Paris">Paris</option>
+          <option value="Europe/Moscow">Moscow</option>
+          <option value="Europe/London">London</option>
         </select>
-
-        <div class="city">
-          <div>
-            <h2>Local</h2>
-            <div class="date">December 1st 2026</div>
+        <div id="cities">
+          <div class="city">
+            <div>
+              <h2 id="local-city">Local</h2>
+              <div class="date" id="local-date">December 1st 2026</div>
+            </div>
+            <div class="time" id="local-time">06:37:40 <small>PM</small></div>
           </div>
-          <div class="time">06:37:40 <small>PM</small></div>
-        </div>
-        <div class="city">
-          <div>
-            <h2>New York</h2>
-            <div class="date">December 1st 2026</div>
+          <div class="city">
+            <div>
+              <h2>New York</h2>
+              <div class="date" id="new-york-date">December 1st 2026</div>
+            </div>
+            <div class="time" id="new-york-time">
+              13:37:40 <small>PM</small>
+            </div>
           </div>
-          <div class="time">13:37:40 <small>PM</small></div>
-        </div>
-        <div class="city">
-          <div>
-            <h2>Tokyo</h2>
-            <div class="date">December 2nd 2026</div>
+          <div class="city">
+            <div>
+              <h2>Tokyo</h2>
+              <div class="date" id="tokyo-date">December 2nd 2026</div>
+            </div>
+            <div class="time" id="tokyo-time">03:37:40 <small>AM</small></div>
           </div>
-          <div class="time">03:37:40 <small>AM</small></div>
-        </div>
-        <div class="city">
-          <div>
-            <h2>Hong Kong</h2>
-            <div class="date">December 2nd 2026</div>
+          <div class="city">
+            <div>
+              <h2>Hong Kong</h2>
+              <div class="date" id="hong-kong-date">December 2nd 2026</div>
+            </div>
+            <div class="time" id="hong-kong-time">
+              02:37:40 <small>AM</small>
+            </div>
           </div>
-          <div class="time">02:37:40 <small>AM</small></div>
         </div>
       </main>
     </div>

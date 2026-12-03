@@ -47,7 +47,7 @@ header {
   padding: 10px;
   border-bottom: 1px dashed grey;
 }
-.city :last-child {
+.city:last-child {
   border: none;
 }
 h2 {
