@@ -60,7 +60,9 @@ function displayCityInfo(event) {
         <div class="date">${moment().tz(cityTimeZone).format("MMMM Do YYYY")}</div>
       </div>
       <div class="time">${cityTime}</div>
-    </div>`;
+    </div>
+    <a href="/">Back to the main page</a>
+`;
 }
 
 let dropdown = document.querySelector("#dropdown");
