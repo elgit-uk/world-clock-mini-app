@@ -45,9 +45,11 @@ setInterval(timeUpdate, 1000);
 
 function displayCityInfo(event) {
   let cityTimeZone = event.target.value;
+  if (cityTimeZone === "local") {
+    cityTimeZone = moment.tz.guess();
+  }
   let cities = document.querySelector("#cities");
   let cityName = cityTimeZone.replace("_", " ").split("/")[1];
-
   let cityTime = moment()
     .tz(cityTimeZone)
     .format("h:mm:ss [<small>] A [</small>]");
