@@ -1,8 +1,9 @@
 function timeUpdate() {
-  function momentLocalInfoUpdate() {
-    localCity.innerHTML = localTimezone.replace("_", " ").split("/").pop();
-    localDate.innerHTML = moment().tz(localTimezone).format("MMMM Do YYYY");
-    localTime.innerHTML = moment().format("h:mm:ss [<small>] A [</small>]");
+  function momentParisUpdate() {
+    parisDate.innerHTML = moment().tz("Europe/Paris").format("MMMM Do YYYY");
+    parisTime.innerHTML = moment()
+      .tz("Europe/Paris")
+      .format("h:mm:ss [<small>] A [</small>]");
   }
   function momentNewYorkUpdate() {
     newYorkDate.innerHTML = moment()
@@ -26,19 +27,39 @@ function timeUpdate() {
       .tz("Asia/Hong_Kong")
       .format("h:mm:ss [<small>] A [</small>]");
   }
-  let localDate = document.querySelector("#local-date");
-  let localTime = document.querySelector("#local-time");
-  let localTimezone = moment.tz.guess();
-  let localCity = document.querySelector("#local-city");
+  let parisDate = document.querySelector("#paris-date");
+  let parisTime = document.querySelector("#paris-time");
   let newYorkDate = document.querySelector("#new-york-date");
   let newYorkTime = document.querySelector("#new-york-time");
   let tokyoDate = document.querySelector("#tokyo-date");
   let tokyoTime = document.querySelector("#tokyo-time");
   let hongKongDate = document.querySelector("#hong-kong-date");
   let hongKongTime = document.querySelector("#hong-kong-time");
-  momentLocalInfoUpdate();
+  momentParisUpdate();
   momentNewYorkUpdate();
   momentTokyoUpdate();
   momentHongKongkUpdate();
 }
+timeUpdate();
 setInterval(timeUpdate, 1000);
+
+function displayCityInfo(event) {
+  let cityTimeZone = event.target.value;
+  let cities = document.querySelector("#cities");
+  let cityName = cityTimeZone.replace("_", " ").split("/")[1];
+
+  let cityTime = moment()
+    .tz(cityTimeZone)
+    .format("h:mm:ss [<small>] A [</small>]");
+  cities.innerHTML = `
+    <div class="city">
+      <div>
+        <h2>${cityName}</h2>
+        <div class="date">${moment().tz(cityTimeZone).format("MMMM Do YYYY")}</div>
+      </div>
+      <div class="time">${cityTime}</div>
+    </div>`;
+}
+
+let dropdown = document.querySelector("#dropdown");
+dropdown.addEventListener("change", displayCityInfo);
